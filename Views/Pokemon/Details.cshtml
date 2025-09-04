@@ -1,0 +1,22 @@
+﻿@model ActividadAutonoma.Models.Pokemon
+
+<div class="card mb-4 shadow-lg rounded-4 mx-auto" style="max-width: 600px; border: none;">
+    <div class="row g-0">
+        <div class="col-md-5 d-flex align-items-center justify-content-center" style="background-color:#f8f9fa;">
+            <img src="@Model.imageUrl" class="img-fluid p-3" alt="@Model.name">
+        </div>
+        <div class="col-md-7">
+            <div class="card-body">
+                <h3 class="card-title text-capitalize mb-3">@Model.name</h3>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><strong>Altura:</strong> @Model.height</li>
+                    <li class="list-group-item"><strong>Peso:</strong> @Model.weight</li>
+                    <li class="list-group-item"><strong>Tipos:</strong> @string.Join(", ", Model.types ?? new List<string>())</li>
+                    <li class="list-group-item"><strong>Habilidades:</strong> @string.Join(", ", Model.abilities ?? new List<string>())</li>
+                </ul>
+                <a asp-action="Index" class="btn btn-success">Volver a la lista</a>
+            </div>
+        </div>
+    </div>
+</div>
+

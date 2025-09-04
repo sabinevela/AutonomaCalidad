@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ActividadAutonoma.Models.Pokemon>
+
+@{
+    ViewData["Title"] = "Pokémons";
+    int totalPokemons = (int)ViewBag.TotalPokemons;
+    int pageSize = (int)ViewBag.PageSize;
+    int currentPage = (int)ViewBag.CurrentPage;
+    int totalPages = (int)Math.Ceiling((double)totalPokemons / pageSize);
+}
+
+<h2 class="text-center mb-3">Lista de Pokémons</h2>
+<p class="text-center text-muted">En esta página hay <strong>@Model.Count()</strong> pokémons.</p>
+
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-6 col-sm-4 col-md-3 mb-4">
+            <div class="card h-100 shadow-sm border-0 rounded-4">
+                <img src="@p.imageUrl" class="card-img-top rounded-top-4" alt="@p.name" style="background-color:#f8f9fa; padding:10px;" />
+                <div class="card-body text-center">
+                    <h5 class="card-title text-capitalize">@p.name</h5>
+                    <a asp-action="Details" asp-route-name="@p.name" class="btn btn-success btn-sm px-4">Detalles</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center flex-wrap">
+        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)">Anterior</a>
+        </li>
+
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            if (i >= currentPage - 2 && i <= currentPage + 2)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+        }
+
+        <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)">Siguiente</a>
+        </li>
+    </ul>
+</nav>
